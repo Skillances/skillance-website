@@ -49,7 +49,7 @@ export default function AuthShell({
           {panel ? (
             <div className="auth-shell-panel">
               <Link to="/" className="auth-shell-brand" aria-label="Skillance home">
-                <img src="/skillance-tiny-logo-black.png" alt="" width={120} height={24} decoding="async" />
+                <img src="/logo-mark-black.png" alt="" width={60} height={100} decoding="async" />
                 <span>Skillance</span>
               </Link>
 
@@ -66,7 +66,7 @@ export default function AuthShell({
           ) : (
             <>
               <Link to="/" className="auth-shell-brand" aria-label="Skillance home">
-                <img src="/skillance-tiny-logo-black.png" alt="" width={120} height={24} decoding="async" />
+                <img src="/logo-mark-black.png" alt="" width={60} height={100} decoding="async" />
                 <span>Skillance</span>
               </Link>
 

@@ -278,21 +278,21 @@ const Navigation = () => {
               >
                 {isDarkSection ? (
                   <picture>
-                    <source type="image/webp" srcSet="/skillance-tiny-logo-white.webp" />
+                    <source type="image/webp" srcSet="/logo-mark-white.webp" />
                     <img
-                      src="/skillance-tiny-logo-white.png"
+                      src="/logo-mark-white.png"
                       alt="Skillance"
-                      width={120}
-                      height={24}
+                      width={64}
+                      height={96}
                       className="h-6 w-auto transition-opacity duration-300"
                     />
                   </picture>
                 ) : (
                   <img
-                    src="/skillance-tiny-logo-black.png"
+                    src="/logo-mark-black.png"
                     alt="Skillance"
-                    width={120}
-                    height={24}
+                    width={60}
+                    height={100}
                     className="h-6 w-auto transition-opacity duration-300"
                   />
                 )}
@@ -323,18 +323,18 @@ const Navigation = () => {
             >
               {isDarkSection ? (
                 <img
-                  src="/skillance-tiny-logo-white.png"
+                  src="/logo-mark-white.png"
                   alt="Skillance"
-                  width={120}
-                  height={24}
+                  width={64}
+                  height={96}
                   className="h-6 w-auto"
                 />
               ) : (
                 <img
-                  src="/skillance-tiny-logo-black.png"
+                  src="/logo-mark-black.png"
                   alt="Skillance"
-                  width={120}
-                  height={24}
+                  width={60}
+                  height={100}
                   className="h-6 w-auto"
                 />
               )}
@@ -383,10 +383,10 @@ const Navigation = () => {
               <div className="flex items-center justify-between px-6 py-[22px] border-b border-neutral-100">
                 <div className="flex items-center gap-3">
                   <img
-                    src="/skillance-tiny-logo-black.png"
+                    src="/logo-mark-black.png"
                     alt="Skillance"
-                    width={120}
-                    height={24}
+                    width={60}
+                    height={100}
                     className="h-6 w-auto"
                   />
                   <span className="font-serif text-2xl font-medium">Skillance</span>

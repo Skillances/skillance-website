@@ -57,17 +57,39 @@ const Services = () => {
     void loadSkillanceIconsScript();
   }, []);
 
+  // Below the fold: fetch categories only when the section is about to scroll into view,
+  // so the API call stays off the first-paint critical path.
   useEffect(() => {
     let mounted = true;
-    fetchServiceCategories()
-      .then((items) => {
-        if (mounted) setServiceCategories(pickRotatingCategories(items, HOME_SERVICES_VISIBLE_COUNT));
-      })
-      .catch(() => {
-        // Keep section stable if API fails.
-      });
+    const load = () => {
+      fetchServiceCategories()
+        .then((items) => {
+          if (mounted) setServiceCategories(pickRotatingCategories(items, HOME_SERVICES_VISIBLE_COUNT));
+        })
+        .catch(() => {
+          // Keep section stable if API fails.
+        });
+    };
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === 'undefined') {
+      load();
+      return () => {
+        mounted = false;
+      };
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      },
+      { rootMargin: '1000px 0px' },
+    );
+    observer.observe(section);
     return () => {
       mounted = false;
+      observer.disconnect();
     };
   }, []);
 

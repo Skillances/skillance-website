@@ -329,21 +329,21 @@ function AdminSidebarContent({
         <Link to="/" className="flex items-center gap-2.5">
           {isDark ? (
             <picture>
-              <source type="image/webp" srcSet="/skillance-tiny-logo-white.webp" />
+              <source type="image/webp" srcSet="/logo-mark-white.webp" />
               <img
-                src="/skillance-tiny-logo-white.png"
+                src="/logo-mark-white.png"
                 alt="Skillance"
-                width={120}
-                height={24}
+                width={64}
+                height={96}
                 className="h-7 w-auto shrink-0"
               />
             </picture>
           ) : (
             <img
-              src="/skillance-tiny-logo-black.png"
+              src="/logo-mark-black.png"
               alt="Skillance"
-              width={120}
-              height={24}
+              width={60}
+              height={100}
               className="h-7 w-auto shrink-0"
             />
           )}

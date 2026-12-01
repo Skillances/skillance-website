@@ -9,11 +9,22 @@ declare global {
 
 let loadPromise: Promise<void> | null = null;
 
-/** Load the dependency-free animated icon script once. */
+/** Add the icon stylesheet once. Loaded here, not in index.html, so it never blocks first paint. */
+function ensureSkillanceIconsCss(): void {
+  if (document.querySelector('link[data-sk-icons-css]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '/animated-icons/skillance-icons.css';
+  link.dataset.skIconsCss = '1';
+  document.head.appendChild(link);
+}
+
+/** Load the dependency-free animated icon script (and its stylesheet) once. */
 export function loadSkillanceIconsScript(): Promise<void> {
   if (typeof window === 'undefined') {
     return Promise.resolve();
   }
+  ensureSkillanceIconsCss();
   if (window.SkillanceIcons) {
     return Promise.resolve();
   }

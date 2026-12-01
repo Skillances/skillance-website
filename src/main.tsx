@@ -9,4 +9,3 @@ root.render(
     <App />
   </StrictMode>,
 );
-document.getElementById('root')?.classList.add('mounted');

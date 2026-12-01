@@ -142,10 +142,10 @@ export default function Header() {
                   <div className="flex items-center justify-between px-6 py-[22px] border-b border-neutral-100">
                     <div className="flex items-center gap-3">
                       <img
-                        src="/skillance-tiny-logo-black.png"
+                        src="/logo-mark-black.png"
                         alt="Skillance"
-                        width={120}
-                        height={24}
+                        width={60}
+                        height={100}
                         className="h-6 w-auto"
                       />
                       <span className="font-serif text-2xl font-medium">Skillance</span>
@@ -211,7 +211,7 @@ export default function Header() {
 
         <div className="by-header-center">
           <Link to="/beyond" className="by-brand" aria-label="Skillance Beyond the App, overview">
-            <img src="/skillance-tiny-logo-black.png" alt="" width={120} height={24} />
+            <img src="/logo-mark-black.png" alt="" width={60} height={100} />
             <span className="by-brand-name">Skillance</span>
             <span className="by-brand-rule" aria-hidden="true" />
             <span className="by-brand-beyond">Beyond</span>

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -35,6 +36,19 @@ describe('Static Web App config', () => {
     expect(scriptSrc).toBeDefined();
     expect(scriptSrc).not.toContain("'unsafe-eval'");
     expect(scriptSrc).not.toContain("'unsafe-inline'");
+  });
+
+  it('allows every inline script in index.html by its sha256, in every CSP copy', () => {
+    const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+    const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    expect(inline.length).toBeGreaterThan(0);
+    const headersFile = readFileSync(resolve(root, 'public/_headers'), 'utf8');
+    for (const body of inline) {
+      const hash = `'sha256-${createHash('sha256').update(body).digest('base64')}'`;
+      expect(swa.globalHeaders['Content-Security-Policy'], 'staticwebapp.config.json').toContain(hash);
+      expect(cspFromVercel(), 'vercel.json').toContain(hash);
+      expect(headersFile, 'public/_headers').toContain(hash);
+    }
   });
 
   it('sets the core security headers on every response', () => {

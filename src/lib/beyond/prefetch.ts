@@ -31,9 +31,14 @@ export function prefetchBeyond() {
 /** Prefetch once the page has settled, without competing with first paint. */
 export function prefetchBeyondWhenIdle() {
   const run = () => prefetchBeyond();
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(run, { timeout: 4000 });
-  } else {
-    window.setTimeout(run, 2500);
-  }
+  const schedule = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(run, { timeout: 4000 });
+    } else {
+      window.setTimeout(run, 2500);
+    }
+  };
+  // Wait for the load event first, so the Beyond chunk and fonts never join the home page's critical chain.
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, { once: true });
 }

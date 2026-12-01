@@ -69,12 +69,12 @@ const Footer = () => {
           <div>
             <Link to="/" className="mb-4 block">
               <picture>
-                <source type="image/webp" srcSet="/skillance-tiny-logo-white.webp" />
+                <source type="image/webp" srcSet="/logo-mark-white.webp" />
                 <img
-                  src="/skillance-tiny-logo-white.png"
+                  src="/logo-mark-white.png"
                   alt="Skillance"
-                  width={120}
-                  height={24}
+                  width={64}
+                  height={96}
                   loading="lazy"
                   decoding="async"
                   className="h-8 w-auto"
